@@ -1,0 +1,61 @@
+Vagrant.configure("2") do |config|
+  config.vm.define "APP_VM" do |app|
+    app.vm.box = "bento/ubuntu-18.04"
+    app.vm.box_version = "202303.13.0"
+    app.vm.hostname = "appvm"
+    app.vm.network "private_network", ip: "192.168.33.10"
+    app.vm.provision "shell", inline: <<-SHELL
+      set -e
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update
+      apt-get install -y mysql-client openjdk-17-jdk git
+      if ! id -u APP_USER >/dev/null 2>&1; then
+        useradd -m -s /bin/bash APP_USER
+      fi
+      if [ ! -d /home/APP_USER/project/.git ]; then
+        git clone https://github.com/spring-projects/spring-petclinic.git /home/APP_USER/project
+      fi
+      chown -R APP_USER:APP_USER /home/APP_USER/project
+      cd /home/APP_USER/project
+      chmod +x mvnw
+      runuser -u APP_USER -- ./mvnw test package
+      cp target/*.jar /home/APP_USER/petclinic.jar
+      chown APP_USER:APP_USER /home/APP_USER/petclinic.jar
+      cat > /etc/systemd/system/petclinic.service <<'UNIT'
+[Unit]
+Description=Spring PetClinic
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=APP_USER
+WorkingDirectory=/home/APP_USER
+ExecStart=/usr/bin/java -jar /home/APP_USER/petclinic.jar --spring.profiles.active=mysql --spring.datasource.url=jdbc:mysql://192.168.33.11:3306/mysite --spring.datasource.username=siteuser --spring.datasource.password=password123
+Restart=on-failure
+RestartSec=10
+[Install]
+WantedBy=multi-user.target
+UNIT
+      systemctl daemon-reload
+      systemctl enable --now petclinic.service
+    SHELL
+  end
+  config.vm.define "DB_VM" do |db|
+    db.vm.box = "bento/ubuntu-18.04"
+    db.vm.box_version = "202303.13.0"
+    db.vm.hostname = "dbvm"
+    db.vm.network "private_network", ip: "192.168.33.11"
+    db.vm.provision "shell", inline: <<-SHELL
+      set -e
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update
+      apt-get install -y mysql-server
+      sed -i 's/^bind-address.*/bind-address = 192.168.33.11/' /etc/mysql/mysql.conf.d/mysqld.cnf
+      systemctl restart mysql
+      mysql -e "CREATE DATABASE IF NOT EXISTS mysite;"
+      mysql -e "CREATE USER IF NOT EXISTS 'siteuser'@'192.168.33.%' IDENTIFIED BY 'password123';"
+      mysql -e "GRANT ALL ON mysite.* TO 'siteuser'@'192.168.33.%';"
+      mysql -e "FLUSH PRIVILEGES;"
+    SHELL
+  end
+end
