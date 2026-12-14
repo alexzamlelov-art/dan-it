@@ -1,0 +1,203 @@
+REST API Students Test Results
+Test started: 2026-12-14 17:21:00.754079
+==================================================
+
+GET http://127.0.0.1:5000/students
+Status Code: 200
+Response: [
+  {
+    "age": "20",
+    "first_name": "Ivan",
+    "id": "1",
+    "last_name": "Ivanov"
+  },
+  {
+    "age": "22",
+    "first_name": "Anna",
+    "id": "2",
+    "last_name": "Petrova"
+  }
+]
+
+
+POST http://127.0.0.1:5000/students
+Status Code: 201
+Response: {
+  "age": "20",
+  "first_name": "Alex",
+  "id": "3",
+  "last_name": "Ivanov"
+}
+
+
+POST http://127.0.0.1:5000/students
+Status Code: 201
+Response: {
+  "age": "22",
+  "first_name": "Maria",
+  "id": "4",
+  "last_name": "Petrova"
+}
+
+
+POST http://127.0.0.1:5000/students
+Status Code: 201
+Response: {
+  "age": "25",
+  "first_name": "Dmitry",
+  "id": "5",
+  "last_name": "Sidorov"
+}
+
+
+GET http://127.0.0.1:5000/students
+Status Code: 200
+Response: [
+  {
+    "age": "20",
+    "first_name": "Ivan",
+    "id": "1",
+    "last_name": "Ivanov"
+  },
+  {
+    "age": "22",
+    "first_name": "Anna",
+    "id": "2",
+    "last_name": "Petrova"
+  },
+  {
+    "age": "20",
+    "first_name": "Alex",
+    "id": "3",
+    "last_name": "Ivanov"
+  },
+  {
+    "age": "22",
+    "first_name": "Maria",
+    "id": "4",
+    "last_name": "Petrova"
+  },
+  {
+    "age": "25",
+    "first_name": "Dmitry",
+    "id": "5",
+    "last_name": "Sidorov"
+  }
+]
+
+
+PATCH http://127.0.0.1:5000/students/4
+Status Code: 200
+Response: {
+  "age": "30",
+  "first_name": "Maria",
+  "id": "4",
+  "last_name": "Petrova"
+}
+
+
+GET http://127.0.0.1:5000/students/4
+Status Code: 200
+Response: {
+  "age": "30",
+  "first_name": "Maria",
+  "id": "4",
+  "last_name": "Petrova"
+}
+
+
+PUT http://127.0.0.1:5000/students/5
+Status Code: 200
+Response: {
+  "age": "28",
+  "first_name": "Dmytro",
+  "id": "5",
+  "last_name": "Kovalenko"
+}
+
+
+GET http://127.0.0.1:5000/students/5
+Status Code: 200
+Response: {
+  "age": "28",
+  "first_name": "Dmytro",
+  "id": "5",
+  "last_name": "Kovalenko"
+}
+
+
+GET http://127.0.0.1:5000/students
+Status Code: 200
+Response: [
+  {
+    "age": "20",
+    "first_name": "Ivan",
+    "id": "1",
+    "last_name": "Ivanov"
+  },
+  {
+    "age": "22",
+    "first_name": "Anna",
+    "id": "2",
+    "last_name": "Petrova"
+  },
+  {
+    "age": "20",
+    "first_name": "Alex",
+    "id": "3",
+    "last_name": "Ivanov"
+  },
+  {
+    "age": "30",
+    "first_name": "Maria",
+    "id": "4",
+    "last_name": "Petrova"
+  },
+  {
+    "age": "28",
+    "first_name": "Dmytro",
+    "id": "5",
+    "last_name": "Kovalenko"
+  }
+]
+
+
+DELETE http://127.0.0.1:5000/students/3
+Status Code: 200
+Response: {
+  "id": 3,
+  "message": "Student deleted successfully"
+}
+
+
+GET http://127.0.0.1:5000/students
+Status Code: 200
+Response: [
+  {
+    "age": "20",
+    "first_name": "Ivan",
+    "id": "1",
+    "last_name": "Ivanov"
+  },
+  {
+    "age": "22",
+    "first_name": "Anna",
+    "id": "2",
+    "last_name": "Petrova"
+  },
+  {
+    "age": "30",
+    "first_name": "Maria",
+    "id": "4",
+    "last_name": "Petrova"
+  },
+  {
+    "age": "28",
+    "first_name": "Dmytro",
+    "id": "5",
+    "last_name": "Kovalenko"
+  }
+]
+
+
+Testing completed.
